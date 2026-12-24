@@ -13,5 +13,6 @@
    - `hermit.png`
    - `justice.png`
    - `strength.png`
+   The app uses these images for player tokens and falls back to its built-in artwork if an image is unavailable.
 3. *(Optional)* Add `icon-192.png` and `icon-512.png` into `assets/icons/` for custom home-screen icons when players install the PWA on iOS/Android.
 4. Push this folder to your GitHub repository and enable **Settings → Pages → Deploy from a branch (`main` / `/ (root)`)**.

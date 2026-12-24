@@ -482,7 +482,7 @@
       { id: 2, label: 'Go deeper',     icon: '🔓', color: '#7F1D1D' }
     ];
 
-    function getTarotAvatarSVG(id) {
+    function getTarotAvatarFallbackSVG(id) {
       const svgs = {
         sun: `<svg viewBox="0 0 100 100" class="w-full h-full">
           <circle cx="50" cy="50" r="50" fill="#2A1D12"/>
@@ -608,6 +608,13 @@
         </svg>`
       };
       return svgs[id] || '';
+    }
+
+    function getTarotAvatarMarkup(id) {
+      const token = PLAYER_TOKENS.find(token => token.id === id);
+      if (!token) return '';
+      return `<img src="./assets/tokens/${token.id}.png" alt="" class="w-full h-full object-cover"
+        onerror="this.onerror=null; this.outerHTML=getTarotAvatarFallbackSVG('${token.id}')">`;
     }
 
     const PLAYER_TOKENS = [
@@ -824,7 +831,7 @@
           <button onclick="toggleToken('${tok.id}')" aria-label="Tarot token" class="relative w-28 h-28 sm:w-32 sm:h-32 rounded-full p-1 transition-all active:scale-95 flex items-center justify-center ${selected ? 'scale-105' : 'opacity-90 hover:opacity-100'}">
             <div class="w-full h-full rounded-full overflow-hidden border-[3.5px] ${selected ? 'token-selected' : 'token-coin'}"
                  style="background:${tok.bg}; border-color:${selected ? '#00D2FF' : tok.ring};">
-              ${getTarotAvatarSVG(tok.id)}
+              ${getTarotAvatarMarkup(tok.id)}
             </div>
             ${selected ? `
               <span class="absolute top-0 right-0 w-7 h-7 rounded-full bg-[#00D2FF] text-slate-950 border-2 border-[#161620] flex items-center justify-center shadow-lg">
@@ -960,7 +967,7 @@
           </svg>
           <div class="absolute rounded-full overflow-hidden border-2"
                style="width:${sizePx * 0.7}px; height:${sizePx * 0.7}px; background:${player.bg}; border-color:${player.ring};">
-            ${getTarotAvatarSVG(player.id)}
+            ${getTarotAvatarMarkup(player.id)}
           </div>
         </div>
       `;
