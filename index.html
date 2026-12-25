@@ -160,6 +160,94 @@
       transform: translateY(0);
     }
 
+
+    /* Enhanced Home Screen Hero & Logo */
+    .logo-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2.25rem 1.5rem 1.75rem;
+      border-radius: 2rem;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(168, 85, 247, 0.16) 0%, rgba(185, 28, 28, 0.08) 42%, transparent 72%);
+    }
+
+    .logo-title-hero {
+      background: linear-gradient(95deg, #00D2FF 0%, #38BDF8 45%, #2563EB 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 22px rgba(0, 210, 255, 0.32)) drop-shadow(0 4px 12px rgba(0, 0, 0, 0.7));
+      letter-spacing: -0.02em;
+    }
+
+    .logo-xxx-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 0.08em;
+      margin: 0 0.01em;
+      -webkit-text-fill-color: initial;
+    }
+
+    .logo-xxx-arrow {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      height: 12px;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    .logo-xxx-text {
+      background: linear-gradient(135deg, #F0ABFC 0%, #FB7185 50%, #FDBA74 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.04em;
+      font-weight: 900;
+    }
+
+    .logo-xxx-spark {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      pointer-events: none;
+    }
+
+    .logo-stage svg foreignObject {
+      overflow: visible;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(var(--rot, 0deg)); }
+      50% { transform: translateY(-6px) rotate(var(--rot, 0deg)); }
+    }
+
+    @keyframes pulseLine {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 0.95; }
+    }
+
+    .hero-icon-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9999px;
+      background: rgba(22, 22, 32, 0.92);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      animation: floatSlow 4.2s ease-in-out infinite;
+    }
+
+    .conn-line {
+      animation: pulseLine 3s ease-in-out infinite;
+    }
+
     .ring-segment {
       transition: stroke 0.3s ease, opacity 0.3s ease;
     }
@@ -185,32 +273,102 @@
     <!-- ========================================== -->
     <!-- SCREEN 1: HOME SCREEN                      -->
     <!-- ========================================== -->
-    <section id="screen-home" class="screen active flex-1 flex-col items-center justify-center text-center py-6">
-      <div class="mb-9 flex flex-col items-center">
-        <!-- Integrated Icon Trio: Flame, Padlock, Heart -->
-        <div class="flex items-center gap-4 mb-5">
-          <svg class="w-8 h-8 text-orange-500" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12.5 2C12.5 2 7 6.5 7 12.2C7 15.8 9.2 18.8 12 20C14.8 18.8 17 15.8 17 12.2C17 10.6 16.4 9.1 15.5 7.9C15.4 9.5 14.3 10.7 13 11C14.1 8.4 13.7 4.7 12.5 2Z"/>
-          </svg>
-          <svg class="w-8 h-8 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="4" y="11" width="16" height="10" rx="3" fill="rgba(56,189,248,0.18)"/>
-            <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
-            <circle cx="12" cy="16" r="1.3" fill="currentColor"/>
-          </svg>
-          <svg class="w-8 h-8 text-rose-500" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-          </svg>
+    <section id="screen-home" class="screen active flex-1 flex-col items-center justify-center text-center py-4">
+      <div class="logo-stage w-full mb-8">
+        <!-- Connection Network SVG behind badges -->
+        <svg class="w-full max-w-[320px] h-28 mb-1 overflow-visible" viewBox="0 0 320 112" fill="none">
+          <!-- Dotted/Glowing connection paths with arrows -->
+          <path class="conn-line" d="M56 76 C96 22, 136 22, 160 44" stroke="url(#grad-ice-lock)" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#arrow-cyan)"/>
+          <path class="conn-line" d="M160 44 C184 22, 224 22, 264 76" stroke="url(#grad-lock-fire)" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#arrow-orange)" style="animation-delay:0.8s"/>
+          <path class="conn-line" d="M76 88 Q160 118 244 88" stroke="url(#grad-ice-fire)" stroke-width="1.8" stroke-dasharray="5 5" opacity="0.65"/>
+
+          <defs>
+            <linearGradient id="grad-ice-lock" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#38BDF8"/>
+              <stop offset="100%" stop-color="#A855F7"/>
+            </linearGradient>
+            <linearGradient id="grad-lock-fire" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#A855F7"/>
+              <stop offset="100%" stop-color="#EA580C"/>
+            </linearGradient>
+            <linearGradient id="grad-ice-fire" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#00D2FF"/>
+              <stop offset="50%" stop-color="#F43F5E"/>
+              <stop offset="100%" stop-color="#EA580C"/>
+            </linearGradient>
+            <marker id="arrow-cyan" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#A855F7"/>
+            </marker>
+            <marker id="arrow-orange" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#EA580C"/>
+            </marker>
+          </defs>
+
+          <!-- Broken Ice Badge (Left) -->
+          <foreignObject x="8" y="42" width="72" height="72" style="overflow:visible;">
+            <div class="w-full h-full flex items-center justify-center">
+              <div class="hero-icon-badge w-12 h-12 border-sky-400/50" style="--rot:-8deg; animation-delay:0s;">
+                <svg class="w-6 h-6 text-sky-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round">
+                  <polygon points="12 2 20 8 18 19 6 21 3 10 12 2" fill="rgba(56,189,248,0.2)"/>
+                  <path d="M12 2 L10 10 L15 13 L11 20" stroke="#E0F2FE" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </div>
+          </foreignObject>
+
+          <!-- Heart Badge (Upper Left-Center) -->
+          <foreignObject x="70" y="-2" width="68" height="68" style="overflow:visible;">
+            <div class="w-full h-full flex items-center justify-center">
+              <div class="hero-icon-badge w-11 h-11 border-rose-400/50" style="--rot:-6deg; animation-delay:0.5s;">
+                <img src="assets/icons/heart.png" alt="Heart" class="w-6 h-6 object-contain" onerror="this.outerHTML='<svg class=\'w-5 h-5 text-rose-500\' viewBox=\'0 0 24 24\' fill=\'currentColor\'><path d=\'M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z\'/></svg>'" />
+              </div>
+            </div>
+          </foreignObject>
+
+          <!-- Center Padlock Badge (Go Deeper) -->
+          <foreignObject x="124" y="10" width="76" height="76" style="overflow:visible;">
+            <div class="w-full h-full flex items-center justify-center">
+              <div class="hero-icon-badge w-[52px] h-[52px] border-purple-400/60" style="--rot:0deg; animation-delay:0.9s;">
+                <img src="assets/icons/padlock.png" alt="Padlock" class="w-7 h-7 object-contain" onerror="this.outerHTML='<svg class=\'w-6 h-6 text-purple-300\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'2.2\' stroke-linecap=\'round\' stroke-linejoin=\'round\'><rect x=\'4\' y=\'11\' width=\'16\' height=\'10\' rx=\'3\' fill=\'rgba(168,85,247,0.22)\'/><path d=\'M8 11V7a4 4 0 0 1 8 0v4\'/><circle cx=\'12\' cy=\'16\' r=\'1.4\' fill=\'currentColor\'/></svg>'" />
+              </div>
+            </div>
+          </foreignObject>
+
+          <!-- Second Small Heart Badge (Upper Right-Center) -->
+          <foreignObject x="184" y="-2" width="68" height="68" style="overflow:visible;">
+            <div class="w-full h-full flex items-center justify-center">
+              <div class="hero-icon-badge w-11 h-11 border-pink-400/50" style="--rot:8deg; animation-delay:1.3s;">
+                <svg class="w-5 h-5 text-pink-400" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+              </div>
+            </div>
+          </foreignObject>
+
+          <!-- Flame Badge (Right) -->
+          <foreignObject x="240" y="42" width="72" height="72" style="overflow:visible;">
+            <div class="w-full h-full flex items-center justify-center">
+              <div class="hero-icon-badge w-12 h-12 border-orange-500/60" style="--rot:6deg; animation-delay:1.6s;">
+                <img src="assets/icons/flame.png" alt="Flame" class="w-7 h-7 object-contain" onerror="this.outerHTML='<svg class=\'w-6 h-6 text-orange-500\' viewBox=\'0 0 24 24\' fill=\'currentColor\'><path d=\'M12.5 2C12.5 2 7 6.5 7 12.2C7 15.8 9.2 18.8 12 20C14.8 18.8 17 15.8 17 12.2C17 10.6 16.4 9.1 15.5 7.9C15.4 9.5 14.3 10.7 13 11C14.1 8.4 13.7 4.7 12.5 2Z\'/></svg>'" />
+              </div>
+            </div>
+          </foreignObject>
+        </svg>
+
+        <!-- Hero Logo Wordmark -->
+        <div class="relative inline-block mb-3">
+          <h1 class="text-[2.5rem] sm:text-[2.95rem] font-black logo-title-hero leading-none flex items-center justify-center">
+            <span>CONNE</span><span class="logo-xxx-wrap"><svg class="logo-xxx-arrow -top-2.5" viewBox="0 0 100 18" fill="none"><defs><linearGradient id="xxx-arrow-top" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#A855F7"/></linearGradient></defs><path d="M10 15 Q50 -2 88 12" stroke="url(#xxx-arrow-top)" stroke-width="2.6" stroke-linecap="round"/><path d="M81 7 L90 13 L82 17" stroke="#A855F7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="logo-xxx-text">XXX</span><svg class="logo-xxx-arrow -bottom-2.5" viewBox="0 0 100 18" fill="none"><defs><linearGradient id="xxx-arrow-bot" x1="100%" y1="0%" x2="0%" y2="0%"><stop offset="0%" stop-color="#EA580C"/><stop offset="100%" stop-color="#F43F5E"/></linearGradient></defs><path d="M90 3 Q50 20 12 6" stroke="url(#xxx-arrow-bot)" stroke-width="2.6" stroke-linecap="round"/><path d="M19 11 L10 5 L18 1" stroke="#F43F5E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>ION</span>
+          </h1>
         </div>
 
-        <h1 class="text-4xl sm:text-5xl font-black tracking-tight logo-gradient mb-3">
-          CONNEXXXION
-        </h1>
-        <p class="text-xs uppercase tracking-[0.2em] text-slate-400 font-semibold">
+        <p class="text-[11px] uppercase tracking-[0.22em] text-slate-300 font-semibold mt-1">
           in-person game to explore connections
         </p>
+
       </div>
 
-      <div class="w-full max-w-[270px] mt-2">
+      <div class="w-full max-w-[270px] mt-1">
         <button id="btn-play-now" onclick="handlePlayNow()" class="btn-play-now w-full py-4 px-8 rounded-full text-lg font-extrabold uppercase cursor-pointer">
           PLAY NOW
         </button>
@@ -253,17 +411,24 @@
     <!-- ========================================== -->
     <section id="screen-heat" class="screen flex-1 flex-col items-center justify-center py-4">
       <div class="w-full board-surface rounded-3xl p-6 text-center">
-        <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-orange-400 mb-1">Starting vibe</p>
-        <h2 class="text-2xl font-extrabold text-white mb-2">Set the heat</h2>
-        <p class="text-xs text-slate-400 mb-9">Tap or drag along the bar—you can change this anytime.</p>
+        <button onclick="startRandomGame()" class="btn-tactile w-full py-4 rounded-2xl bg-gradient-to-r from-sky-500 via-purple-600 to-rose-600 text-white font-extrabold uppercase tracking-[0.18em] text-sm mb-5">
+          START GAME
+        </button>
+
+        <div class="text-xs font-bold uppercase tracking-[0.25em] text-slate-400 mb-5">
+          - OR -
+        </div>
+
+        <h2 class="text-2xl font-extrabold text-white mb-2">Set the mood:</h2>
+        <p class="text-xs text-slate-400 mb-7">Tap or drag along the bar—you can change this anytime.</p>
 
         <!-- Continuous Horizontal Progress/Thermometer Bar -->
         <div id="setup-heat-bar-container" class="w-full mb-9">
           <!-- Rendered dynamically via JS -->
         </div>
 
-        <button onclick="startGame()" class="btn-tactile w-full py-4 rounded-2xl bg-gradient-to-r from-orange-500 via-red-600 to-rose-700 text-white font-extrabold uppercase tracking-[0.18em] text-sm">
-          START GAME
+        <button onclick="startGame()" class="btn-tactile w-full py-4 rounded-2xl bg-gradient-to-r from-orange-500 via-red-600 to-rose-700 text-white font-extrabold uppercase tracking-[0.14em] text-sm">
+          Mood set - let’s go!
         </button>
       </div>
     </section>
@@ -290,10 +455,35 @@
           </span>
         </div>
 
-        <!-- Active Player Token with 3-Segment Inlaid Blue Bezel -->
+        <!-- Visual Turn Indicator: Asker -> Answerer -->
         <div class="flex flex-col items-center mb-3">
-          <div id="active-player-ring-wrapper" class="relative w-28 h-28 flex items-center justify-center"></div>
-          <div id="active-player-progress" class="mt-1.5 text-xs font-bold uppercase tracking-[0.16em] text-[#00D2FF]"></div>
+          <div class="w-full flex items-center justify-center gap-2 sm:gap-3">
+            <!-- Asker Token -->
+            <div class="flex flex-col items-center w-[92px]">
+              <span class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-slate-400 mb-1">Asks</span>
+              <div id="asker-player-ring-wrapper" class="relative w-[68px] h-[68px] flex items-center justify-center opacity-85"></div>
+              <div id="asker-player-name" class="mt-1 text-xs font-bold text-slate-200 truncate max-w-[92px]"></div>
+              <div id="asker-player-progress" class="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400"></div>
+            </div>
+
+            <!-- Direction Arrow -->
+            <div class="flex flex-col items-center justify-center px-1 pt-2 shrink-0">
+              <div class="flex items-center gap-0.5 text-[#00D2FF]">
+                <svg class="w-7 h-7 sm:w-8 sm:h-8 drop-shadow-[0_0_8px_rgba(0,210,255,0.5)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14"></path>
+                  <path d="m13 6 6 6-6 6"></path>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Answerer (Active) Token -->
+            <div class="flex flex-col items-center w-[108px]">
+              <span class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#00D2FF] mb-1">Answers</span>
+              <div id="active-player-ring-wrapper" class="relative w-[96px] h-[96px] flex items-center justify-center"></div>
+              <div id="active-player-name" class="mt-1 text-sm font-extrabold text-white truncate max-w-[108px]"></div>
+              <div id="active-player-progress" class="text-xs font-bold uppercase tracking-[0.16em] text-[#00D2FF]"></div>
+            </div>
+          </div>
           <div id="card-heat-dots" class="flex items-center gap-1.5 mt-2"></div>
         </div>
 
@@ -347,7 +537,8 @@
 
         <!-- Player Token (Full 3/3 ring) + Badge -->
         <div class="flex flex-col items-center">
-          <div id="challenge-player-ring-wrapper" class="relative w-24 h-24 flex items-center justify-center mb-2"></div>
+          <div id="challenge-player-ring-wrapper" class="relative w-24 h-24 flex items-center justify-center mb-1.5"></div>
+          <div id="challenge-player-name" class="text-sm font-extrabold text-white mb-2"></div>
           <span class="inline-flex items-center gap-1.5 px-4 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-[0.2em] bg-red-600/25 text-red-200 border border-red-500/40">
             ⚠️ CHALLENGE!
           </span>
@@ -413,7 +604,7 @@
       </div>
 
       <ul class="space-y-3 text-sm text-slate-200 leading-relaxed list-disc pl-4">
-        <li><strong class="text-white">Choose your Heat Level:</strong> Break to ice to start getting to know someone, Heat On to move into spicy questions, Go deeper to create real intimacy</li>
+        <li><strong class="text-white">Choose your Heat Level:</strong> Break the ice to start getting to know someone, Go deeper to create real intimacy, Heat on to move into spicy questions</li>
         <li><strong class="text-white">Pick a player:</strong> choose your character and track each progress with a 3-segment ring</li>
         <li>
           <strong class="text-white">Questions:</strong> this is the main part of game
@@ -478,11 +669,15 @@
     // =========================================================================
     const HEAT_TIERS = [
       { id: 0, label: 'Break the ice', icon: '🧊', color: '#EA580C' },
-      { id: 1, label: 'Heat on',       icon: '🔥', color: '#B91C1C' },
-      { id: 2, label: 'Go deeper',     icon: '🔓', color: '#7F1D1D' }
+      { id: 1, label: 'Go deeper',     icon: '🔓', color: '#B91C1C' },
+      { id: 2, label: 'Heat on',       icon: '🔥', color: '#7F1D1D' }
     ];
 
-    function getTarotAvatarFallbackSVG(id) {
+    function getTarotAvatarSVG(id) {
+      return `<img src="assets/tokens/${id}.webp" alt="${id}" class="w-full h-full object-cover" onerror="this.onerror=null; this.parentElement.innerHTML = getFallbackSVG('${id}');" />`;
+    }
+
+    function getFallbackSVG(id) {
       const svgs = {
         sun: `<svg viewBox="0 0 100 100" class="w-full h-full">
           <circle cx="50" cy="50" r="50" fill="#2A1D12"/>
@@ -610,13 +805,6 @@
       return svgs[id] || '';
     }
 
-    function getTarotAvatarMarkup(id) {
-      const token = PLAYER_TOKENS.find(token => token.id === id);
-      if (!token) return '';
-      return `<img src="./assets/tokens/${token.id}.png" alt="" class="w-full h-full object-cover"
-        onerror="this.onerror=null; this.outerHTML=getTarotAvatarFallbackSVG('${token.id}')">`;
-    }
-
     const PLAYER_TOKENS = [
       { id: 'sun',      ring: '#CA8A04', bg: '#2A1D12' },
       { id: 'moon',     ring: '#64748B', bg: '#1E1833' },
@@ -648,24 +836,7 @@
         "What is a small moment from this week that genuinely made you smile?",
         "If you had to swap lives with one person in this room for 24 hours, who would it be?"
       ],
-      1: [ // Heat on
-        "What is your biggest green flag and biggest red flag in yourself?",
-        "Have you ever had a crush on a friend's partner or ex?",
-        "What is the boldest move you have ever made to flirt with someone?",
-        "What is a secret you kept from your parents that they still don't know?",
-        "Which person in this room do you think is the best kisser?",
-        "What is the most adventurous place you have ever hooked up with someone?",
-        "Have you ever been caught doing something you shouldn't have been?",
-        "What is a turn-on that people are usually surprised to hear you have?",
-        "Have you ever sent a risky text or photo to the wrong person?",
-        "What is the shortest time it took you to sleep with someone after meeting them?",
-        "Who in this room would you most likely kiss if the lights went out for 10 seconds?",
-        "What is the wildest night you've ever had that you barely remember—or wish you could forget?",
-        "Have you ever been in a love triangle or had a secret fling?",
-        "What is one thing you definitely want to try in the bedroom that you haven't yet?",
-        "What is a romantic gesture that instantly melts you—no matter who does it?"
-      ],
-      2: [ // Go deeper
+      1: [ // Go deeper
         "What is something people often misunderstand about you?",
         "When do you feel most like your true, unfiltered self?",
         "What is a fear you have mostly overcome, and how did you do it?",
@@ -681,6 +852,23 @@
         "When was the last time you felt truly desired, and what made you feel that way?",
         "What is a secret you have never told anyone in this room?",
         "What makes you feel the most vulnerable with another person?"
+      ],
+      2: [ // Heat on
+        "What is your biggest green flag and biggest red flag in yourself?",
+        "Have you ever had a crush on a friend's partner or ex?",
+        "What is the boldest move you have ever made to flirt with someone?",
+        "What is a secret you kept from your parents that they still don't know?",
+        "Which person in this room do you think is the best kisser?",
+        "What is the most adventurous place you have ever hooked up with someone?",
+        "Have you ever been caught doing something you shouldn't have been?",
+        "What is a turn-on that people are usually surprised to hear you have?",
+        "Have you ever sent a risky text or photo to the wrong person?",
+        "What is the shortest time it took you to sleep with someone after meeting them?",
+        "Who in this room would you most likely kiss if the lights went out for 10 seconds?",
+        "What is the wildest night you've ever had that you barely remember—or wish you could forget?",
+        "Have you ever been in a love triangle or had a secret fling?",
+        "What is one thing you definitely want to try in the bedroom that you haven't yet?",
+        "What is a romantic gesture that instantly melts you—no matter who does it?"
       ]
     };
 
@@ -718,7 +906,9 @@
     const DEFAULT_STATE = {
       screen: 'home',
       heatLevel: 0,
+      randomMode: false,
       selectedTokenIds: [],
+      playerNames: {},
       players: [],
       currentPlayerIndex: 0,
       currentQuestion: '',
@@ -827,20 +1017,34 @@
 
       grid.innerHTML = PLAYER_TOKENS.map(tok => {
         const selected = state.selectedTokenIds.includes(tok.id);
+        const savedName = (state.playerNames && state.playerNames[tok.id]) ? state.playerNames[tok.id] : '';
         return `
-          <button onclick="toggleToken('${tok.id}')" aria-label="Tarot token" class="relative w-28 h-28 sm:w-32 sm:h-32 rounded-full p-1 transition-all active:scale-95 flex items-center justify-center ${selected ? 'scale-105' : 'opacity-90 hover:opacity-100'}">
-            <div class="w-full h-full rounded-full overflow-hidden border-[3.5px] ${selected ? 'token-selected' : 'token-coin'}"
-                 style="background:${tok.bg}; border-color:${selected ? '#00D2FF' : tok.ring};">
-              ${getTarotAvatarMarkup(tok.id)}
-            </div>
+          <div class="flex flex-col items-center gap-2 w-full">
+            <button onclick="toggleToken('${tok.id}')" aria-label="Tarot token" class="relative w-28 h-28 sm:w-32 sm:h-32 rounded-full p-1 transition-all active:scale-95 flex items-center justify-center ${selected ? 'scale-105' : 'opacity-90 hover:opacity-100'}">
+              <div class="w-full h-full rounded-full overflow-hidden border-[3.5px] ${selected ? 'token-selected' : 'token-coin'}"
+                   style="background:${tok.bg}; border-color:${selected ? '#00D2FF' : tok.ring};">
+                ${getTarotAvatarSVG(tok.id)}
+              </div>
+              ${selected ? `
+                <span class="absolute top-0 right-0 w-7 h-7 rounded-full bg-[#00D2FF] text-slate-950 border-2 border-[#161620] flex items-center justify-center shadow-lg">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </span>
+              ` : ''}
+            </button>
             ${selected ? `
-              <span class="absolute top-0 right-0 w-7 h-7 rounded-full bg-[#00D2FF] text-slate-950 border-2 border-[#161620] flex items-center justify-center shadow-lg">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg>
-              </span>
+              <input
+                type="text"
+                maxlength="12"
+                placeholder="Name / initials"
+                value="${savedName.replace(/"/g, '&quot;')}"
+                oninput="updatePlayerName('${tok.id}', this.value)"
+                onclick="event.stopPropagation()"
+                class="w-28 sm:w-32 px-2.5 py-1.5 rounded-xl bg-[#0F0C15] border border-sky-400/50 text-center text-xs font-semibold text-white placeholder-slate-500 focus:outline-none focus:border-[#00D2FF]"
+              />
             ` : ''}
-          </button>
+          </div>
         `;
       }).join('');
 
@@ -860,6 +1064,17 @@
       renderTokenGrid();
     }
 
+    function updatePlayerName(tokenId, value) {
+      if (!state.playerNames) state.playerNames = {};
+      state.playerNames[tokenId] = value.trim();
+      saveState();
+    }
+
+    function getPlayerDisplayLabel(player, index) {
+      if (player && player.name && player.name.trim()) return player.name.trim();
+      return `P${index + 1}`;
+    }
+
     // =========================================================================
     // CONTINUOUS 3-POINT HEAT BAR (Icons & Labels OUTSIDE and BELOW)
     // =========================================================================
@@ -871,9 +1086,11 @@
       const fillWidth = positions[state.heatLevel] ?? 16.66;
       const knobLeft = `${fillWidth}%`;
       const activeTier = HEAT_TIERS[state.heatLevel];
+      const isRandomCompact = compact && state.randomMode;
 
       container.innerHTML = `
         <div class="w-full px-1">
+          ${isRandomCompact ? `<div class="text-center text-[10px] font-bold uppercase tracking-[0.2em] text-sky-400 mb-2">🎲 Random Mix — All 3 Levels</div>` : ''}
           <div class="relative w-full ${compact ? 'h-4' : 'h-6'} heat-progress-track rounded-full overflow-visible flex items-center cursor-pointer"
                onclick="handleHeatTrackClick(event, this)">
             <div class="h-full rounded-full heat-progress-fill" style="width: ${fillWidth}%;"></div>
@@ -914,7 +1131,8 @@
     }
 
     function setHeatLevel(level) {
-      if (state.heatLevel === level) return;
+      if (!state.randomMode && state.heatLevel === level) return;
+      state.randomMode = false;
       state.heatLevel = level;
       saveState();
 
@@ -927,11 +1145,19 @@
       }
     }
 
-    function startGame() {
+    function startRandomGame() {
       if (state.selectedTokenIds.length < 2) return;
+      state.randomMode = true;
+      startGame(true);
+    }
+
+    function startGame(keepRandom = false) {
+      if (state.selectedTokenIds.length < 2) return;
+      if (!keepRandom) state.randomMode = false;
       state.players = state.selectedTokenIds.map(id => {
         const tok = PLAYER_TOKENS.find(t => t.id === id);
-        return { ...tok, segments: 0 };
+        const name = (state.playerNames && state.playerNames[id]) ? state.playerNames[id].trim() : '';
+        return { ...tok, name, segments: 0 };
       });
       state.currentPlayerIndex = 0;
       state.usedQuestions = { 0: [], 1: [], 2: [] };
@@ -967,7 +1193,7 @@
           </svg>
           <div class="absolute rounded-full overflow-hidden border-2"
                style="width:${sizePx * 0.7}px; height:${sizePx * 0.7}px; background:${player.bg}; border-color:${player.ring};">
-            ${getTarotAvatarMarkup(player.id)}
+            ${getTarotAvatarSVG(player.id)}
           </div>
         </div>
       `;
@@ -977,7 +1203,18 @@
     // MAIN GAME LOGIC
     // =========================================================================
     function drawNewQuestion() {
-      const level = state.heatLevel;
+      let level = state.heatLevel;
+      if (state.randomMode) {
+        const levelsWithUnused = [0, 1, 2].filter(lvl => (state.usedQuestions[lvl] || []).length < QUESTIONS[lvl].length);
+        if (levelsWithUnused.length === 0) {
+          state.usedQuestions = { 0: [], 1: [], 2: [] };
+          level = Math.floor(Math.random() * 3);
+        } else {
+          level = levelsWithUnused[Math.floor(Math.random() * levelsWithUnused.length)];
+        }
+        state.heatLevel = level;
+      }
+
       const pool = QUESTIONS[level];
       let used = state.usedQuestions[level] || [];
 
@@ -997,7 +1234,18 @@
       const player = state.players[state.currentPlayerIndex];
       if (!player) return;
 
-      document.getElementById('active-player-ring-wrapper').innerHTML = buildTokenWithRingSVG(player, 112);
+      if (state.randomMode) {
+        renderHeatBar('game-heat-bar-container', true);
+      }
+
+      const askerIndex = (state.currentPlayerIndex - 1 + state.players.length) % state.players.length;
+      const asker = state.players[askerIndex];
+
+      document.getElementById('asker-player-ring-wrapper').innerHTML = buildTokenWithRingSVG(asker, 68);
+      document.getElementById('asker-player-name').textContent = getPlayerDisplayLabel(asker, askerIndex);
+      document.getElementById('asker-player-progress').textContent = `${asker.segments} / 3`;
+      document.getElementById('active-player-ring-wrapper').innerHTML = buildTokenWithRingSVG(player, 96);
+      document.getElementById('active-player-name').textContent = getPlayerDisplayLabel(player, state.currentPlayerIndex);
       document.getElementById('active-player-progress').textContent = `${player.segments} / 3`;
       document.getElementById('card-heat-dots').innerHTML = HEAT_TIERS.map(t => `
         <span class="w-2.5 h-2.5 rounded-full transition ${t.id <= state.heatLevel ? 'opacity-100 scale-110' : 'opacity-25 bg-slate-500'}"
@@ -1008,8 +1256,9 @@
       // Mini player strip with mini 3-segment rings
       const strip = document.getElementById('turn-order-strip');
       strip.innerHTML = state.players.map((p, i) => `
-        <div class="transition ${i === state.currentPlayerIndex ? 'scale-110 opacity-100' : 'opacity-55'}">
+        <div class="flex flex-col items-center gap-0.5 shrink-0 transition ${i === state.currentPlayerIndex ? 'scale-105 opacity-100' : 'opacity-55'}">
           ${buildTokenWithRingSVG(p, 38)}
+          <span class="text-[9px] font-bold ${i === state.currentPlayerIndex ? 'text-[#00D2FF]' : 'text-slate-400'} max-w-[44px] truncate">${getPlayerDisplayLabel(p, i)}</span>
         </div>
       `).join('');
     }
@@ -1062,7 +1311,7 @@
 
     function checkTurnUpPrompt() {
       const lvl = state.heatLevel;
-      if (state.dontAskTurnUp || lvl >= 2) return false;
+      if (state.randomMode || state.dontAskTurnUp || lvl >= 2) return false;
       if (state.answeredCounts[lvl] >= 10 && !state.promptedTiers[lvl]) {
         state.promptedTiers[lvl] = true;
         saveState();
@@ -1112,6 +1361,7 @@
       if (!player) return;
 
       document.getElementById('challenge-player-ring-wrapper').innerHTML = buildTokenWithRingSVG(player, 92);
+      document.getElementById('challenge-player-name').textContent = getPlayerDisplayLabel(player, state.currentPlayerIndex);
 
       const isChallenge = state.challengeMode === 'challenge';
       document.getElementById('btn-mode-challenge').className =

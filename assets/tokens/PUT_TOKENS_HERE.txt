@@ -1,2 +1,0 @@
-Drop your 10 cropped PNG token files here:
-sun.png, moon.png, star.png, lovers.png, fool.png, magician.png, wheel.png, hermit.png, justice.png, strength.png

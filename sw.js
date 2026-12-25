@@ -1,18 +1,21 @@
-const CACHE_NAME = 'connexxxion-v1';
+const CACHE_NAME = 'connexxxion-v2';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './manifest.json',
-  './assets/tokens/sun.png',
-  './assets/tokens/moon.png',
-  './assets/tokens/star.png',
-  './assets/tokens/lovers.png',
-  './assets/tokens/fool.png',
-  './assets/tokens/magician.png',
-  './assets/tokens/wheel.png',
-  './assets/tokens/hermit.png',
-  './assets/tokens/justice.png',
-  './assets/tokens/strength.png'
+  './assets/icons/heart.png',
+  './assets/icons/padlock.png',
+  './assets/icons/flame.png',
+  './assets/tokens/sun.webp',
+  './assets/tokens/moon.webp',
+  './assets/tokens/star.webp',
+  './assets/tokens/lovers.webp',
+  './assets/tokens/fool.webp',
+  './assets/tokens/magician.webp',
+  './assets/tokens/wheel.webp',
+  './assets/tokens/hermit.webp',
+  './assets/tokens/justice.webp',
+  './assets/tokens/strength.webp'
 ];
 
 self.addEventListener('install', (event) => {
