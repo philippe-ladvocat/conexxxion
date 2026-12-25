@@ -410,26 +410,57 @@
     <!-- SCREEN 3: HEAT SELECTION                   -->
     <!-- ========================================== -->
     <section id="screen-heat" class="screen flex-1 flex-col items-center justify-center py-4">
-      <div class="w-full board-surface rounded-3xl p-6 text-center">
-        <button onclick="startRandomGame()" class="btn-tactile w-full py-4 rounded-2xl bg-gradient-to-r from-sky-500 via-purple-600 to-rose-600 text-white font-extrabold uppercase tracking-[0.18em] text-sm mb-5">
-          START GAME
-        </button>
-
-        <div class="text-xs font-bold uppercase tracking-[0.25em] text-slate-400 mb-5">
-          - OR -
+      <div class="w-full board-surface rounded-3xl p-5 flex flex-col gap-4">
+        <div class="text-center mb-1">
+          <h2 class="text-2xl font-extrabold text-white">How do you want to play?</h2>
+          <p class="text-xs text-slate-400 mt-1">Jump right in or customize your vibe</p>
         </div>
 
-        <h2 class="text-2xl font-extrabold text-white mb-2">Set the mood:</h2>
-        <p class="text-xs text-slate-400 mb-7">Tap or drag along the bar—you can change this anytime.</p>
-
-        <!-- Continuous Horizontal Progress/Thermometer Bar -->
-        <div id="setup-heat-bar-container" class="w-full mb-9">
-          <!-- Rendered dynamically via JS -->
+        <!-- Card 1: Random Mix -->
+        <div class="board-inner rounded-2xl p-4 border border-sky-400/35 shadow-[0_0_24px_rgba(0,210,255,0.08)] flex flex-col gap-3">
+          <div class="flex items-start gap-3">
+            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-sky-500/25 via-purple-500/25 to-rose-500/25 border border-sky-400/40 flex items-center justify-center text-2xl shrink-0">
+              🎲
+            </div>
+            <div class="text-left">
+              <div class="text-sm font-extrabold uppercase tracking-wider text-white">Random Mix</div>
+              <div class="text-[11px] font-bold uppercase tracking-[0.14em] text-sky-400 mb-1">Start game now</div>
+              <p class="text-xs text-slate-300 leading-snug">Shuffles questions across all 3 levels. Unpredictable, balanced, and spontaneous!</p>
+            </div>
+          </div>
+          <button onclick="startRandomGame()" class="btn-tactile w-full py-3.5 rounded-xl bg-gradient-to-r from-sky-500 via-purple-600 to-rose-600 text-white font-extrabold uppercase tracking-[0.16em] text-xs">
+            Play Random Mix
+          </button>
         </div>
 
-        <button onclick="startGame()" class="btn-tactile w-full py-4 rounded-2xl bg-gradient-to-r from-orange-500 via-red-600 to-rose-700 text-white font-extrabold uppercase tracking-[0.14em] text-sm">
-          Mood set - let’s go!
-        </button>
+        <!-- Divider -->
+        <div class="flex items-center gap-3 px-2">
+          <span class="flex-1 h-px bg-white/10"></span>
+          <span class="text-[11px] font-bold uppercase tracking-[0.25em] text-slate-400">OR</span>
+          <span class="flex-1 h-px bg-white/10"></span>
+        </div>
+
+        <!-- Card 2: Choose Starting Heat (current bar unchanged) -->
+        <div class="board-inner rounded-2xl p-4 border border-white/10 flex flex-col gap-4">
+          <div class="flex items-start gap-3">
+            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-orange-500/25 to-red-600/25 border border-orange-400/40 flex items-center justify-center text-xl shrink-0">
+              🎚️
+            </div>
+            <div class="text-left">
+              <div class="text-sm font-extrabold uppercase tracking-wider text-white">Choose Starting Heat</div>
+              <div class="text-xs text-slate-400 leading-snug">Set a specific tone to start—you can change this anytime.</div>
+            </div>
+          </div>
+
+          <!-- Continuous Horizontal Progress/Thermometer Bar -->
+          <div id="setup-heat-bar-container" class="w-full pt-1">
+            <!-- Rendered dynamically via JS -->
+          </div>
+
+          <button onclick="startGame()" class="btn-tactile w-full py-3.5 rounded-xl bg-gradient-to-r from-orange-500 via-red-600 to-rose-700 text-white font-extrabold uppercase tracking-[0.14em] text-xs">
+            Choose Heat &amp; Play
+          </button>
+        </div>
       </div>
     </section>
 
@@ -529,6 +560,33 @@
     </section>
 
     <!-- ========================================== -->
+    <!-- SCREEN 5A: CHOOSE CHALLENGE OR DILEMMA     -->
+    <!-- ========================================== -->
+    <section id="screen-challenge-choice" class="screen flex-1 flex-col items-center justify-center gap-3 pb-4">
+      <div class="w-full board-surface rounded-3xl p-6 flex flex-col items-center text-center relative overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-sky-400 via-orange-500 to-red-600"></div>
+
+        <div id="choice-player-ring-wrapper" class="relative w-24 h-24 flex items-center justify-center mb-2"></div>
+        <div id="choice-player-name" class="text-base font-extrabold text-white mb-1"></div>
+        <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-[#00D2FF] mb-6">Ring full — pick your fate</p>
+
+        <div class="w-full grid grid-cols-1 gap-3.5">
+          <button onclick="chooseChallengeType('challenge')" class="btn-tactile w-full py-5 px-4 rounded-2xl bg-gradient-to-r from-orange-600/80 via-red-700/85 to-rose-800/85 border border-red-400/40 text-white flex flex-col items-center gap-1">
+            <span class="text-2xl leading-none">🔥</span>
+            <span class="text-sm font-extrabold uppercase tracking-[0.18em]">Challenge</span>
+            <span class="text-[11px] text-red-100/80 font-medium">60-second timed action</span>
+          </button>
+
+          <button onclick="chooseChallengeType('dilemma')" class="btn-tactile w-full py-5 px-4 rounded-2xl bg-gradient-to-r from-sky-800/85 via-indigo-900/85 to-purple-900/85 border border-sky-400/40 text-white flex flex-col items-center gap-1">
+            <span class="text-2xl leading-none">⚖️</span>
+            <span class="text-sm font-extrabold uppercase tracking-[0.18em]">Dilemma</span>
+            <span class="text-[11px] text-sky-100/80 font-medium">Would you rather…?</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
     <!-- SCREEN 5: CHALLENGE / DILEMMA SCREEN       -->
     <!-- ========================================== -->
     <section id="screen-challenge" class="screen flex-1 flex-col gap-3 pb-4">
@@ -539,9 +597,6 @@
         <div class="flex flex-col items-center">
           <div id="challenge-player-ring-wrapper" class="relative w-24 h-24 flex items-center justify-center mb-1.5"></div>
           <div id="challenge-player-name" class="text-sm font-extrabold text-white mb-2"></div>
-          <span class="inline-flex items-center gap-1.5 px-4 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-[0.2em] bg-red-600/25 text-red-200 border border-red-500/40">
-            ⚠️ CHALLENGE!
-          </span>
         </div>
 
         <!-- Two Clear Choices: CHALLENGE vs DILEMMA -->
@@ -959,7 +1014,7 @@
 
     function updateResumeHint() {
       const btn = document.getElementById('btn-resume-session');
-      if (state.players.length >= 2 && (state.screen === 'game' || state.screen === 'challenge')) {
+      if (state.players.length >= 2 && (state.screen === 'game' || state.screen === 'challenge' || state.screen === 'challenge-choice')) {
         btn.classList.remove('hidden');
       } else {
         btn.classList.add('hidden');
@@ -971,7 +1026,7 @@
     }
 
     function resumeGame() {
-      goToScreen(state.screen === 'challenge' ? 'challenge' : 'game');
+      goToScreen((state.screen === 'challenge' || state.screen === 'challenge-choice') ? state.screen : 'game');
     }
 
     function goToScreen(screenName, persist = true) {
@@ -1003,6 +1058,8 @@
         renderHeatBar('game-heat-bar-container', true);
         if (!state.currentQuestion) drawNewQuestion();
         renderGameScreen();
+      } else if (screenName === 'challenge-choice') {
+        renderChallengeChoiceScreen();
       } else if (screenName === 'challenge') {
         renderChallengeScreen();
       }
@@ -1277,7 +1334,7 @@
 
       if (player.segments >= 3) {
         prepareChallengeRound();
-        goToScreen('challenge');
+        goToScreen('challenge-choice');
         return;
       }
 
@@ -1348,6 +1405,24 @@
     // =========================================================================
     // CHALLENGE / DILEMMA SCREEN
     // =========================================================================
+    function renderChallengeChoiceScreen() {
+      const player = state.players[state.currentPlayerIndex];
+      if (!player) return;
+      document.getElementById('choice-player-ring-wrapper').innerHTML = buildTokenWithRingSVG(player, 92);
+      document.getElementById('choice-player-name').textContent = getPlayerDisplayLabel(player, state.currentPlayerIndex);
+    }
+
+    function chooseChallengeType(mode) {
+      state.challengeMode = mode;
+      if (mode === 'challenge') {
+        resetTimer();
+      } else {
+        stopTimer();
+      }
+      saveState();
+      goToScreen('challenge');
+    }
+
     function prepareChallengeRound() {
       state.challengeMode = 'challenge';
       state.currentChallenge = CHALLENGES[Math.floor(Math.random() * CHALLENGES.length)];
